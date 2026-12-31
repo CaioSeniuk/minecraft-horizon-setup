@@ -10,6 +10,14 @@ Minha configuração do [Horizon](https://playhorizon.dev): mods, pacotes de tex
 |---|---|
 | ![Selva com o sol atrás da montanha](docs/screenshots/jungle.jpg) | ![Lago entre montanhas](docs/screenshots/lake.jpg) |
 
+## É seguro?
+
+[![Verify](https://github.com/CaioSeniuk/minecraft-horizon-setup/actions/workflows/verify.yml/badge.svg)](https://github.com/CaioSeniuk/minecraft-horizon-setup/actions/workflows/verify.yml)
+
+Não acredite só na nossa palavra. Clone o repositório, leia o `install.sh` e rode `python3 verify.py`, que compara cada mod,
+pacote e shader com a fonte oficial sem instalar nada. O [SECURITY.pt-BR.md](SECURITY.pt-BR.md) lista o que o script faz
+e o que essas verificações não provam.
+
 ## Instalar
 
 Requisitos: `horizon-launcher` (no Arch, `yay -S horizon-launcher-bin`), Python 3 e uma conta com Minecraft: Java Edition.
@@ -113,6 +121,26 @@ os outros são o efeito esperado.
 | **Vanilla Experience+ × Reimagined** | 539 arquivos em comum, entre texturas, modelos e traduções. Vale o Vanilla Experience+ | Nenhuma ação, a menos que prefira o visual do Reimagined |
 
 O Fresh Animations: Extensions também substitui arquivos do Fresh Animations, mas isso é esperado: ele é uma extensão e deve ficar acima.
+
+## Convertidos com o Horizon Translator
+
+O Horizon Translator 1.0.10 adapta para o Horizon mods Fabric e pacotes feitos para o Minecraft: Java Edition. Estes quatro
+pacotes de textura foram convertidos e estão em `instance/resourcepacks/`:
+
+| Arquivo | Versão do pacote | Diferença do download oficial |
+|---|---|---|
+| `Reimagined_v1.63.7-horizon.zip` | 1.63.7 | 32 arquivos alterados, 58 renomeados e 4 adicionados, de 14.928 |
+| `Vanilla_Experience+_v2.1-horizon.zip` | 2.1 | Não comparado: não achamos o arquivo oficial no Modrinth |
+| `RAYs_3D_Rails_v3.8-horizon.zip` | 3.8 | Só o `pack.mcmeta`, de 9.954 arquivos |
+| `RAYs_3D_Ladders_v2.5-horizon.zip` | 2.5 | Só o `pack.mcmeta`, de 2.290 arquivos |
+
+O `Reimagined_v1.63.7-horizon-sem-baus.zip` foi feito a partir do Reimagined convertido, sem os 91 arquivos de baú. Para gerar
+a mesma correção a partir do download oficial, use o
+[reimagined-horizon-chest-fix](https://github.com/CaioSeniuk/reimagined-horizon-chest-fix).
+
+**Nenhum mod daqui foi convertido.** Os seis vêm prontos do registro do Horizon. Os outros pacotes de textura são os arquivos
+originais do Modrinth. Os dois shaders também são versões adaptadas para o Horizon, mas não temos registro da ferramenta
+que os converteu.
 
 ## Testes
 

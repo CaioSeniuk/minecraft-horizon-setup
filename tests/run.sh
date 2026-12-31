@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Runs install.sh against a fake launcher. Usage: ./tests/run.sh
+# The functions below are called through check(), which ShellCheck cannot follow.
+# shellcheck disable=SC2329
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -84,6 +86,8 @@ check "downloaded packs are imported" same_files "$REPO_DIR/instance/resourcepac
 
 check "failed download is reported" fails run_without_clone offline 22
 check "failed download creates no instance" test ! -e "$FAKE_ROOT/calls.log"
+
+check "verifier unit tests pass" python3 "$REPO_DIR/tests/test_verify.py"
 
 echo "$failures failure(s)"
 exit "$((failures > 0))"

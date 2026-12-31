@@ -34,7 +34,10 @@ fetch_repo_if_missing() {
 
 # Downloads the pinned Horizon build unless it is already here. Example: install_horizon_version
 install_horizon_version() {
-  if horizon-launcher versions --installed | grep -qE "(^|[[:space:]])${HORIZON_VERSION}([[:space:]]|$)"; then
+  local installed
+  # Captured first: with pipefail, `grep -q` closing the pipe early could make a match look like a failure.
+  installed="$(horizon-launcher versions --installed)"
+  if grep -qE "(^|[[:space:]])${HORIZON_VERSION}([[:space:]]|$)" <<<"$installed"; then
     return
   fi
   horizon-launcher install "$HORIZON_VERSION"
@@ -71,6 +74,13 @@ These steps are left for the native mods to work:
 EOF
 }
 
+# Example: compile_native_mods minecraft-horizon-setup
+compile_native_mods() {
+  horizon-launcher prepare --version "$HORIZON_VERSION" &&
+    horizon-launcher rust install &&
+    horizon-launcher native-build --instance "$1" --trust-native-code
+}
+
 # Native mods run unsandboxed, so trusting them stays the user's decision. Example: build_native_mods minecraft-horizon-setup
 build_native_mods() {
   local answer=""
@@ -80,10 +90,10 @@ build_native_mods() {
     print_build_steps "$1"
     return
   fi
-  horizon-launcher prepare --version "$HORIZON_VERSION" &&
-    horizon-launcher rust install &&
-    horizon-launcher native-build --instance "$1" --trust-native-code ||
-    { print_build_steps "$1"; fail "the native mods were not compiled"; }
+  if ! compile_native_mods "$1"; then
+    print_build_steps "$1"
+    fail "the native mods were not fully compiled"
+  fi
 }
 
 main() {

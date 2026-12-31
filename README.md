@@ -10,6 +10,14 @@ My [Horizon](https://playhorizon.dev) setup: mods, resource packs, shaders and g
 |---|---|
 | ![Jungle with the sun behind a mountain](docs/screenshots/jungle.jpg) | ![Lake between mountains](docs/screenshots/lake.jpg) |
 
+## Is it safe?
+
+[![Verify](https://github.com/CaioSeniuk/minecraft-horizon-setup/actions/workflows/verify.yml/badge.svg)](https://github.com/CaioSeniuk/minecraft-horizon-setup/actions/workflows/verify.yml)
+
+Do not take our word for it. Clone the repository, read `install.sh` and run `python3 verify.py`, which compares every mod,
+pack and shader with its official source without installing anything. [SECURITY.md](SECURITY.md) lists what the script does
+and what these checks cannot prove.
+
 ## Install
 
 Requirements: `horizon-launcher` (on Arch, `yay -S horizon-launcher-bin`), Python 3 and an account that owns Minecraft: Java Edition.
@@ -112,6 +120,26 @@ the others are the expected effect.
 | **Vanilla Experience+ × Reimagined** | 539 files in common, including textures, models and translations. Vanilla Experience+ wins | Nothing to do, unless you prefer Reimagined's look |
 
 Fresh Animations: Extensions also replaces Fresh Animations files. That is expected: it is an extension and must stay above.
+
+## Converted with Horizon Translator
+
+Horizon Translator 1.0.10 adapts Fabric mods and packs made for Minecraft: Java Edition to Horizon. These four resource
+packs were converted and are in `instance/resourcepacks/`:
+
+| File | Pack version | Difference from the official download |
+|---|---|---|
+| `Reimagined_v1.63.7-horizon.zip` | 1.63.7 | 32 files changed, 58 renamed and 4 added, out of 14,928 |
+| `Vanilla_Experience+_v2.1-horizon.zip` | 2.1 | Not compared: we found no official file on Modrinth |
+| `RAYs_3D_Rails_v3.8-horizon.zip` | 3.8 | Only `pack.mcmeta`, out of 9,954 files |
+| `RAYs_3D_Ladders_v2.5-horizon.zip` | 2.5 | Only `pack.mcmeta`, out of 2,290 files |
+
+`Reimagined_v1.63.7-horizon-sem-baus.zip` was made from the converted Reimagined, by removing its 91 chest files. To build
+the same fix from the official download, use
+[reimagined-horizon-chest-fix](https://github.com/CaioSeniuk/reimagined-horizon-chest-fix).
+
+**No mod here was converted.** All six come ready-made from the Horizon registry. The other resource packs are the original
+files from Modrinth. The two shaders are also versions adapted for Horizon, but we have no record of the tool that
+converted them.
 
 ## Tests
 

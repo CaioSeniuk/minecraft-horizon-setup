@@ -1,0 +1,6 @@
+mod.bettermineshafts:true
+mod.dynamictrees:true
+mod.fallingtrees:true
+mod.fps_overlay:true
+mod.jei_hzn:true
+mod.minimap_worldmap_waypoints_reworked:true

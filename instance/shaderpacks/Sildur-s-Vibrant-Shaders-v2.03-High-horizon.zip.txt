@@ -1,0 +1,2 @@
+ao_strength=0.5
+shadowMapResolution=512

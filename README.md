@@ -128,10 +128,10 @@ packs were converted and are in `instance/resourcepacks/`:
 
 | File | Pack version | Difference from the official download |
 |---|---|---|
-| `Reimagined_v1.63.7-horizon.zip` | 1.63.7 | 32 files changed, 58 renamed and 4 added, out of 14,928 |
-| `Vanilla_Experience+_v2.1-horizon.zip` | 2.1 | Not compared: we found no official file on Modrinth |
-| `RAYs_3D_Rails_v3.8-horizon.zip` | 3.8 | Only `pack.mcmeta`, out of 9,954 files |
-| `RAYs_3D_Ladders_v2.5-horizon.zip` | 2.5 | Only `pack.mcmeta`, out of 2,290 files |
+| [`Reimagined_v1.63.7-horizon.zip`](https://github.com/CaioSeniuk/reimagined-horizon) | 1.63.7 | 32 files changed, 58 renamed and 4 added, out of 14,928 |
+| [`Vanilla_Experience+_v2.1-horizon.zip`](https://github.com/CaioSeniuk/vanilla-experience-plus-horizon) | 2.1 | 291 files changed, out of 3,103: comments removed and `pack.mcmeta` |
+| [`RAYs_3D_Rails_v3.8-horizon.zip`](https://github.com/CaioSeniuk/rays-3d-rails-horizon) | 3.8 | Only `pack.mcmeta`, out of 9,954 files |
+| [`RAYs_3D_Ladders_v2.5-horizon.zip`](https://github.com/CaioSeniuk/rays-3d-ladders-horizon) | 2.5 | Only `pack.mcmeta`, out of 2,290 files |
 
 `Reimagined_v1.63.7-horizon-sem-baus.zip` was made from the converted Reimagined, by removing its 91 chest files. To build
 the same fix from the official download, use

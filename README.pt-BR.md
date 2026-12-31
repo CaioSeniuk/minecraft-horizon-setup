@@ -129,10 +129,10 @@ pacotes de textura foram convertidos e estão em `instance/resourcepacks/`:
 
 | Arquivo | Versão do pacote | Diferença do download oficial |
 |---|---|---|
-| `Reimagined_v1.63.7-horizon.zip` | 1.63.7 | 32 arquivos alterados, 58 renomeados e 4 adicionados, de 14.928 |
-| `Vanilla_Experience+_v2.1-horizon.zip` | 2.1 | Não comparado: não achamos o arquivo oficial no Modrinth |
-| `RAYs_3D_Rails_v3.8-horizon.zip` | 3.8 | Só o `pack.mcmeta`, de 9.954 arquivos |
-| `RAYs_3D_Ladders_v2.5-horizon.zip` | 2.5 | Só o `pack.mcmeta`, de 2.290 arquivos |
+| [`Reimagined_v1.63.7-horizon.zip`](https://github.com/CaioSeniuk/reimagined-horizon) | 1.63.7 | 32 arquivos alterados, 58 renomeados e 4 adicionados, de 14.928 |
+| [`Vanilla_Experience+_v2.1-horizon.zip`](https://github.com/CaioSeniuk/vanilla-experience-plus-horizon) | 2.1 | 291 arquivos alterados, de 3.103: comentários removidos e `pack.mcmeta` |
+| [`RAYs_3D_Rails_v3.8-horizon.zip`](https://github.com/CaioSeniuk/rays-3d-rails-horizon) | 3.8 | Só o `pack.mcmeta`, de 9.954 arquivos |
+| [`RAYs_3D_Ladders_v2.5-horizon.zip`](https://github.com/CaioSeniuk/rays-3d-ladders-horizon) | 2.5 | Só o `pack.mcmeta`, de 2.290 arquivos |
 
 O `Reimagined_v1.63.7-horizon-sem-baus.zip` foi feito a partir do Reimagined convertido, sem os 91 arquivos de baú. Para gerar
 a mesma correção a partir do download oficial, use o

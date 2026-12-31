@@ -26,6 +26,7 @@ CONVERTED_FROM = {
     "RAYs_3D_Ladders_v2.5-horizon.zip": "6ubKzVD3",
     "ComplementaryUnbound_r5.10.1-horizon.zip": "6R8q1g3h",
     "Sildur-s-Vibrant-Shaders-v2.03-High-horizon.zip": "ZQJe6Mwe",
+    "Vanilla_Experience+_v2.1-horizon.zip": "mkAZb0Yd",
     "Reimagined_v1.63.7-horizon.zip": REIMAGINED,
     "Reimagined_v1.63.7-horizon-sem-baus.zip": REIMAGINED,
 }

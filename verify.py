@@ -17,18 +17,12 @@ from pathlib import Path
 REPO_DIR = Path(__file__).resolve().parent
 MOD_REGISTRY_URL = "https://horizon-rust.github.io/horizon-mods/index.json"
 MODRINTH_API = "https://api.modrinth.com/v2"
-REIMAGINED = "3tFrhmJ5"
 
 # Packs converted for Horizon differ from the official download, so their contents are compared
 # with this Modrinth version, file by file.
 CONVERTED_FROM = {
     "RAYs_3D_Rails_v3.8-horizon.zip": "1kzNAKfd",
     "RAYs_3D_Ladders_v2.5-horizon.zip": "6ubKzVD3",
-    "ComplementaryUnbound_r5.10.1-horizon.zip": "6R8q1g3h",
-    "Sildur-s-Vibrant-Shaders-v2.03-High-horizon.zip": "ZQJe6Mwe",
-    "Vanilla_Experience+_v2.1-horizon.zip": "mkAZb0Yd",
-    "Reimagined_v1.63.7-horizon.zip": REIMAGINED,
-    "Reimagined_v1.63.7-horizon-sem-baus.zip": REIMAGINED,
 }
 
 # First bytes of programs. Packs only need images, sounds, text and shader source.

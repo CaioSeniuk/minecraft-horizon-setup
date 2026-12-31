@@ -10,8 +10,12 @@ trap 'rm -rf "$TEST_DIR"' EXIT
 mkdir "$TEST_DIR/bin"
 cp "$REPO_DIR/tests/fake-horizon-launcher" "$TEST_DIR/bin/horizon-launcher"
 cp "$REPO_DIR/tests/fake-curl" "$TEST_DIR/bin/curl"
-export FAKE_REPO_DIR="$REPO_DIR"
-VERSION="$(sed -n 's/^HORIZON_VERSION="\(.*\)"/\1/p' "$REPO_DIR/install.sh")"
+# install.sh runs from a copy of the repository whose pack downloader is a fake.
+export FAKE_REPO_DIR="$TEST_DIR/repo"
+mkdir "$FAKE_REPO_DIR"
+cp -R "$REPO_DIR/install.sh" "$REPO_DIR/instance" "$REPO_DIR/native-mods" "$FAKE_REPO_DIR/"
+cp "$REPO_DIR/tests/fake-fetch-packs.py" "$FAKE_REPO_DIR/fetch_packs.py"
+VERSION="$(sed -n 's/^HORIZON_VERSION=".*:-\(.*\)}"/\1/p' "$REPO_DIR/install.sh")"
 failures=0
 
 check() {
@@ -26,7 +30,7 @@ run_install() {
   local answer="$2"
   shift 2
   mkdir -p "$FAKE_ROOT"
-  env "$@" PATH="$TEST_DIR/bin:$PATH" "$REPO_DIR/install.sh" <<<"$answer" >"$FAKE_ROOT/out" 2>&1
+  env "$@" PATH="$TEST_DIR/bin:$PATH" "$FAKE_REPO_DIR/install.sh" <<<"$answer" >"$FAKE_ROOT/out" 2>&1
 }
 
 # Runs the script as the README one-liner does, with no repository files beside it.
@@ -41,17 +45,6 @@ not_called() { ! called "$1"; }
 fails() { ! "$@"; }
 same_files() { diff -r "$1" "$2"; }
 
-packs_exist() {
-  python3 - "$REPO_DIR/instance" <<'PY'
-import json, pathlib, sys
-root = pathlib.Path(sys.argv[1])
-line = next(l for l in (root / "options.txt").read_text().splitlines() if l.startswith("resourcePacks:"))
-names = [p[5:] for p in json.loads(line.split(":", 1)[1]) if p.startswith("file/")]
-missing = [n for n in names if not (root / "resourcepacks" / n).is_file()]
-sys.exit(f"missing packs: {missing}" if missing else 0)
-PY
-}
-
 enabled_mods_exist() {
   local mod
   while read -r mod; do
@@ -59,7 +52,6 @@ enabled_mods_exist() {
   done < <(sed -n 's/^mod\.\(.*\):true$/\1/p' "$REPO_DIR/instance/horizon-mods.txt")
 }
 
-check "every enabled resource pack is in the repo" packs_exist
 check "every enabled mod is in the repo" enabled_mods_exist
 check "no waypoint coordinates are published" fails grep -rqE '^waypoint_v[0-9]+=' "$REPO_DIR/instance"
 
@@ -82,11 +74,17 @@ check "failed build stops before native-build" not_called "native-build"
 check "install without a clone succeeds" run_without_clone remote 0
 home="$FAKE_ROOT/instances/minecraft-horizon-setup-2"
 check "downloaded native mods are copied" same_files "$REPO_DIR/native-mods" "$home/horizon-native-mods"
-check "downloaded packs are imported" same_files "$REPO_DIR/instance/resourcepacks" "$home/resourcepacks"
+check "bundled packs are imported" test -f "$home/resourcepacks/RAYs_3D_Rails_v3.8-horizon.zip"
+check "fetched packs are imported" test -f "$home/resourcepacks/fetched.zip"
+
+check "failed pack download is reported" fails run_install no-packs n FAKE_PACKS_EXIT=1
+check "failed pack download creates no instance" test ! -e "$FAKE_ROOT/calls.log"
+check "the source folder never receives fetched packs" test ! -e "$FAKE_REPO_DIR/instance/resourcepacks/fetched.zip"
 
 check "failed download is reported" fails run_without_clone offline 22
 check "failed download creates no instance" test ! -e "$FAKE_ROOT/calls.log"
 
+check "pack downloader unit tests pass" python3 "$REPO_DIR/tests/test_fetch_packs.py"
 check "verifier unit tests pass" python3 "$REPO_DIR/tests/test_verify.py"
 
 echo "$failures failure(s)"

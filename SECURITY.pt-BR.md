@@ -40,6 +40,9 @@ shader, e o `verify.py` falha se encontrar um programa dentro de um deles.
 
 - Baixa este repositório do GitHub para uma pasta temporária, apagada no fim, quando executado sem clone
 - Chama o `horizon-launcher` para baixar a versão fixada do Horizon, criar uma instância **nova** e selecioná-la
+- Roda o `fetch_packs.py`, que baixa os pacotes restritos e os shaders do Modrinth, três conversores dos nossos repositórios
+  e o Horizon Translator da página dele no GitHub. Cada download é fixado por SHA-512; um arquivo diferente interrompe a
+  instalação. O conversor de shaders do Horizon Translator é um programa de terceiros que roda no seu computador
 - Copia os mods nativos para essa instância
 - Pergunta antes de compilar os mods nativos; a resposta padrão é **não**
 
@@ -51,6 +54,7 @@ existentes. O login do Minecraft acontece só no `horizon-launcher`.
 - **Mods nativos são código de terceiros que roda com as permissões do seu usuário, sem isolamento.** Bater com o registro
   do Horizon prova que não os alteramos, não que são inofensivos. O código-fonte está dentro de cada `.hmod`, que é um
   arquivo zip. Na dúvida, responda **N** quando o script perguntar.
+- O `verify.py` cobre os arquivos deste repositório. Os baixados são conferidos por SHA-512 durante a instalação.
 - Nenhuma verificação automática prova que um software não tem código malicioso.
 - O `horizon-launcher` e o Horizon são projetos separados, não cobertos aqui.
 

@@ -40,6 +40,9 @@ and `verify.py` fails if it finds a program inside one.
 
 - Downloads this repository from GitHub to a temporary folder, removed at the end, when run without a clone
 - Calls `horizon-launcher` to download the pinned Horizon version, create a **new** instance and select it
+- Runs `fetch_packs.py`, which downloads the restricted packs and the shaders from Modrinth, three converters from our own
+  repositories and Horizon Translator from its GitHub release. Every download is pinned by SHA-512; a different file stops
+  the installation. The shader converter inside Horizon Translator is a third-party program that runs on your computer
 - Copies the native mods into that instance
 - Asks before compiling the native mods; the default answer is **no**
 
@@ -51,6 +54,7 @@ instances and worlds. Signing in to Minecraft happens only in `horizon-launcher`
 - **Native mods are third-party code that runs with your user's permissions, without a sandbox.** Matching the Horizon
   registry proves we did not alter them, not that they are harmless. Their source is inside each `.hmod`, which is a zip
   file. If in doubt, answer **N** when the script asks.
+- `verify.py` covers the files in this repository. The downloaded ones are checked by SHA-512 during the installation.
 - No automatic check can prove that software is free of malicious code.
 - `horizon-launcher` and Horizon are separate projects, not covered here.
 

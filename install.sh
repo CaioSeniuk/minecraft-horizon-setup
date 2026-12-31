@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Installs this Horizon setup as a NEW instance; existing instances are never touched.
 # Usage: ./install.sh, or without cloning:
-#   bash <(curl -fsSL https://raw.githubusercontent.com/CaioSeniuk/minecraft-horizon-setup/main/install.sh)
+#   bash <(curl -fsSL https://raw.githubusercontent.com/CaioSeniuk/minecraft-horizon-setup/v1.0.0/install.sh)
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TARBALL_URL="https://github.com/CaioSeniuk/minecraft-horizon-setup/archive/refs/heads/main.tar.gz"
+TARBALL_URL="https://github.com/CaioSeniuk/minecraft-horizon-setup/archive/refs/tags/v1.0.0.tar.gz"
 # The settings and native mods were saved from this build. Newer ones may not accept the mods.
-HORIZON_VERSION="nightly-2026-12-30-66610a2"
+HORIZON_VERSION="${HORIZON_VERSION:-nightly-2026-12-30-66610a2}"
 
 fail() {
   echo "Error: $*" >&2
@@ -27,7 +27,7 @@ fetch_repo_if_missing() {
   require_command curl "install curl"
   REPO_DIR="$1/repo"
   mkdir "$REPO_DIR"
-  echo "Downloading the files (about 95 MB)..."
+  echo "Downloading the files (about 15 MB)..."
   # -L follows redirects, so --proto keeps every hop on HTTPS.
   curl --proto '=https' --tlsv1.2 -fsSL "$TARBALL_URL" | tar -xz -C "$REPO_DIR" --strip-components=1 ||
     fail "could not download $TARBALL_URL; check your connection and try again"
@@ -41,7 +41,9 @@ install_horizon_version() {
   if grep -qE "(^|[[:space:]])${HORIZON_VERSION}([[:space:]]|$)" <<<"$installed"; then
     return
   fi
-  horizon-launcher install "$HORIZON_VERSION"
+  # Horizon keeps only recent nightlies, so the pinned one can disappear.
+  horizon-launcher install "$HORIZON_VERSION" ||
+    fail "Horizon $HORIZON_VERSION is not available; see 'horizon-launcher versions' and retry with HORIZON_VERSION=<version>"
 }
 
 # Reads one text field of a JSON object on stdin. Example: json_field id <<<"$json"
@@ -49,10 +51,17 @@ json_field() {
   python3 -c 'import json, sys; print(json.load(sys.stdin)[sys.argv[1]])' "$1"
 }
 
-# Imports instance/ and prints the launcher's JSON about it. Example: json="$(import_instance "$tmp")"
+# Works on a copy, so a clone never receives packs it may not redistribute. Example: prepare_instance "$tmp"
+prepare_instance() {
+  cp -R "$REPO_DIR/instance" "$1/instance"
+  mkdir -p "$1/instance/shaderpacks"
+  python3 "$REPO_DIR/fetch_packs.py" "$1/instance" || fail "could not get every pack; nothing was installed"
+}
+
+# Imports the prepared instance and prints the launcher's JSON about it. Example: json="$(import_instance "$tmp")"
 import_instance() {
   local bundle="$1/minecraft-horizon-setup.zip"
-  (cd "$REPO_DIR/instance" && python3 -m zipfile -c "$bundle" ./*)
+  (cd "$1/instance" && python3 -m zipfile -c "$bundle" ./*)
   horizon-launcher instance import "$bundle" --json
 }
 
@@ -105,6 +114,7 @@ main() {
   trap 'rm -rf "$WORK_DIR"' EXIT
 
   fetch_repo_if_missing "$WORK_DIR"
+  prepare_instance "$WORK_DIR"
   install_horizon_version
   instance_json="$(import_instance "$WORK_DIR")"
   instance_id="$(json_field id <<<"$instance_json")"

@@ -5,6 +5,8 @@
 > [!IMPORTANT]
 > **FOR HORIZON ONLY.** Every mod, resource pack, shader and setting here is made for [Horizon](https://playhorizon.dev), the Rust reimplementation of Minecraft: Java
 > Edition. They are **not** meant for the original Minecraft, Fabric, Forge, NeoForge or Bedrock, and were not tested there.
+>
+> **Game version:** Minecraft **26.4.1**, on Horizon `nightly-2026-12-30-66610a2`.
 
 My [Horizon](https://playhorizon.dev) setup: mods, resource packs, shaders and game settings.
 
@@ -24,12 +26,12 @@ and what these checks cannot prove.
 
 ## Install
 
-Requirements: `horizon-launcher` (on Arch, `yay -S horizon-launcher-bin`), Python 3 and an account that owns Minecraft: Java Edition.
+Requirements: 64-bit Linux (x86-64), `horizon-launcher` (on Arch, `yay -S horizon-launcher-bin`), Python 3.10 or newer and an account that owns Minecraft: Java Edition.
 
 Without cloning the repository, in bash or zsh:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/CaioSeniuk/minecraft-horizon-setup/main/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/CaioSeniuk/minecraft-horizon-setup/v1.0.0/install.sh)
 ```
 
 Or from a clone:
@@ -50,7 +52,8 @@ The saved game language is Brazilian Portuguese. You can change it in the game's
 
 | Folder | Contents |
 |---|---|
-| `instance/` | Game settings, resource packs, shaders and the `fps_overlay` mod |
+| `instance/` | Game settings, the `fps_overlay` mod and the four packs whose licenses allow sharing |
+| `fetch_packs.py` | Downloads the other packs and the shaders from their official sources, checks and converts them |
 | `native-mods/` | Native mods, kept apart because the launcher's import skips them |
 
 `Reimagined_v1.63.7-horizon-sem-baus.zip` ("sem baús" is Portuguese for "without chests") is a copy of Reimagined
@@ -104,7 +107,6 @@ Listed as in the game's menu, from top to bottom. **When two packs change the sa
 | 9 | [RAY's 3D Rails](https://modrinth.com/resourcepack/rays-3d-rails) | 3.8 | 3D rails |
 | 10 | [RAY's 3D Ladders](https://modrinth.com/resourcepack/rays-3d-ladders) | 2.5 | 3D ladders |
 
-The original Reimagined is also in `instance/resourcepacks/`, but disabled.
 
 ### ⚠️ Conflicts
 
@@ -127,26 +129,27 @@ Fresh Animations: Extensions also replaces Fresh Animations files. That is expec
 
 ## Converted with Horizon Translator
 
-Horizon Translator 1.0.10 adapts Fabric mods and packs made for Minecraft: Java Edition to Horizon. These four resource
-packs were converted and are in `instance/resourcepacks/`:
+[Horizon Translator](https://github.com/merenotnoonereal/Horizon-Translator) 1.0.10 adapts mods, packs and shaders made for
+Minecraft: Java Edition to Horizon. These files are conversions:
 
-| File | Pack version | Difference from the official download |
+| File | Version | Where it comes from |
 |---|---|---|
-| [`Reimagined_v1.63.7-horizon.zip`](https://github.com/CaioSeniuk/reimagined-horizon) | 1.63.7 | 32 files changed, 58 renamed and 4 added, out of 14,928 |
-| [`Vanilla_Experience+_v2.1-horizon.zip`](https://github.com/CaioSeniuk/vanilla-experience-plus-horizon) | 2.1 | 291 files changed, out of 3,103: comments removed and `pack.mcmeta` |
-| [`RAYs_3D_Rails_v3.8-horizon.zip`](https://github.com/CaioSeniuk/rays-3d-rails-horizon) | 3.8 | Only `pack.mcmeta`, out of 9,954 files |
-| [`RAYs_3D_Ladders_v2.5-horizon.zip`](https://github.com/CaioSeniuk/rays-3d-ladders-horizon) | 2.5 | Only `pack.mcmeta`, out of 2,290 files |
+| [`Reimagined_v1.63.7-horizon-sem-baus.zip`](https://github.com/CaioSeniuk/reimagined-horizon) | 1.63.7 | Converted on your computer, then stripped of its broken chests by [reimagined-horizon-chest-fix](https://github.com/CaioSeniuk/reimagined-horizon-chest-fix) |
+| [`Vanilla_Experience+_v2.1-horizon.zip`](https://github.com/CaioSeniuk/vanilla-experience-plus-horizon) | 2.1 | Converted on your computer |
+| [`RAYs_3D_Rails_v3.8-horizon.zip`](https://github.com/CaioSeniuk/rays-3d-rails-horizon) | 3.8 | In this repository (MIT); only `pack.mcmeta` changed |
+| [`RAYs_3D_Ladders_v2.5-horizon.zip`](https://github.com/CaioSeniuk/rays-3d-ladders-horizon) | 2.5 | In this repository (MIT); only `pack.mcmeta` changed |
+| `ComplementaryUnbound_r5.10.1-horizon.zip` | r5.10.1 | Converted on your computer by the tool in Horizon Translator |
+| `Sildur-s-Vibrant-Shaders-v2.03-High-horizon.zip` | v2.03 High | Converted on your computer by the tool in Horizon Translator |
 
-`Reimagined_v1.63.7-horizon-sem-baus.zip` was made from the converted Reimagined, by removing its 91 chest files. To build
-the same fix from the official download, use
-[reimagined-horizon-chest-fix](https://github.com/CaioSeniuk/reimagined-horizon-chest-fix).
-
-**No mod here was converted.** All six come ready-made from the Horizon registry. The other resource packs are the original
-files from Modrinth. The two shaders are also versions adapted for Horizon, but we have no record of the tool that
-converted them.
+**No mod here was converted.** All six come ready-made from the Horizon registry.
 
 ## Tests
 
 ```bash
 ./tests/run.sh
 ```
+
+## License
+
+Code in this repository is under the [MIT license](LICENSE). It does not cover the game, mods, packs or shaders, which
+belong to their authors.

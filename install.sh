@@ -28,7 +28,8 @@ fetch_repo_if_missing() {
   REPO_DIR="$1/repo"
   mkdir "$REPO_DIR"
   echo "Downloading the files (about 95 MB)..."
-  curl -fsSL "$TARBALL_URL" | tar -xz -C "$REPO_DIR" --strip-components=1 ||
+  # -L follows redirects, so --proto keeps every hop on HTTPS.
+  curl --proto '=https' --tlsv1.2 -fsSL "$TARBALL_URL" | tar -xz -C "$REPO_DIR" --strip-components=1 ||
     fail "could not download $TARBALL_URL; check your connection and try again"
 }
 

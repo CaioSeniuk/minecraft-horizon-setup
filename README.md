@@ -1,4 +1,4 @@
-# horizon-setup
+# minecraft-horizon-setup
 
 Minha configuração do [Horizon](https://playhorizon.dev): mods, pacotes de textura, shaders e opções do jogo.
 
@@ -12,9 +12,17 @@ Minha configuração do [Horizon](https://playhorizon.dev): mods, pacotes de tex
 
 Requisitos: `horizon-launcher` (no Arch, `yay -S horizon-launcher-bin`), Python 3 e uma conta com Minecraft: Java Edition.
 
+Sem clonar o repositório, em bash ou zsh:
+
 ```bash
-gh repo clone CaioSeniuk/horizon-setup
-cd horizon-setup
+bash <(curl -fsSL https://raw.githubusercontent.com/CaioSeniuk/minecraft-horizon-setup/main/install.sh)
+```
+
+Ou a partir de um clone:
+
+```bash
+git clone https://github.com/CaioSeniuk/minecraft-horizon-setup.git
+cd minecraft-horizon-setup
 ./install.sh
 ```
 
@@ -34,7 +42,8 @@ que apareciam quebrados no Horizon.
 
 Não estão incluídos: mundos, conta, lista de servidores e pontos marcados no mapa.
 
-Mods, pacotes e shaders pertencem aos seus autores. Mantenha este repositório privado.
+Mods, pacotes e shaders pertencem aos seus autores e seguem as licenças de cada um.
+Se você é autor de algum deles e quer que ele saia daqui, abra uma issue.
 
 ## Mods
 

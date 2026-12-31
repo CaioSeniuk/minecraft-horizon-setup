@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Fake curl: answers the tarball request with this repository, under one top folder as GitHub does.
+set -euo pipefail
+[[ "${FAKE_CURL_EXIT:-0}" == 0 ]] || exit "$FAKE_CURL_EXIT"
+[[ "$*" == "-fsSL https://github.com/CaioSeniuk/minecraft-horizon-setup/archive/refs/heads/main.tar.gz" ]] ||
+  { echo "unexpected curl call: $*" >&2; exit 1; }
+tar -C "$FAKE_REPO_DIR" --transform 's|^\.|minecraft-horizon-setup-main|' -c ./instance ./native-mods | gzip -1

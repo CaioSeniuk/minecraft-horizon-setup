@@ -5,10 +5,10 @@ echo "$*" >>"$FAKE_ROOT/calls.log"
 case "$1 ${2:-}" in
 "versions --installed") echo "* ${FAKE_INSTALLED:-none}  prepared" ;;
 "instance import")
-  home="$FAKE_ROOT/instances/horizon-setup-2"
+  home="$FAKE_ROOT/instances/minecraft-horizon-setup-2"
   mkdir -p "$home"
   python3 -m zipfile -e "$3" "$home"
-  printf '{"id": "horizon-setup-2", "home": "%s"}\n' "$home"
+  printf '{"id": "minecraft-horizon-setup-2", "home": "%s"}\n' "$home"
   ;;
 "rust install") exit "${FAKE_RUST_EXIT:-0}" ;;
 esac

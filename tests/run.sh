@@ -7,6 +7,8 @@ TEST_DIR="$(mktemp -d)"
 trap 'rm -rf "$TEST_DIR"' EXIT
 mkdir "$TEST_DIR/bin"
 cp "$REPO_DIR/tests/fake-horizon-launcher" "$TEST_DIR/bin/horizon-launcher"
+cp "$REPO_DIR/tests/fake-curl" "$TEST_DIR/bin/curl"
+export FAKE_REPO_DIR="$REPO_DIR"
 VERSION="$(sed -n 's/^HORIZON_VERSION="\(.*\)"/\1/p' "$REPO_DIR/install.sh")"
 failures=0
 
@@ -23,6 +25,13 @@ run_install() {
   shift 2
   mkdir -p "$FAKE_ROOT"
   env "$@" PATH="$TEST_DIR/bin:$PATH" "$REPO_DIR/install.sh" <<<"$answer" >"$FAKE_ROOT/out" 2>&1
+}
+
+# Runs the script as the README one-liner does, with no repository files beside it.
+run_without_clone() {
+  export FAKE_ROOT="$TEST_DIR/$1"
+  mkdir -p "$FAKE_ROOT"
+  env FAKE_CURL_EXIT="$2" PATH="$TEST_DIR/bin:$PATH" bash <(cat "$REPO_DIR/install.sh") <<<"n" >"$FAKE_ROOT/out" 2>&1
 }
 
 called() { grep -qF -- "$1" "$FAKE_ROOT/calls.log"; }
@@ -53,20 +62,28 @@ check "every enabled mod is in the repo" enabled_mods_exist
 check "no waypoint coordinates are published" fails grep -rqE '^waypoint_v[0-9]+=' "$REPO_DIR/instance"
 
 check "install without build succeeds" run_install decline n
-home="$FAKE_ROOT/instances/horizon-setup-2"
+home="$FAKE_ROOT/instances/minecraft-horizon-setup-2"
 check "missing Horizon build is installed" called "install $VERSION"
 check "native mods are copied" same_files "$REPO_DIR/native-mods" "$home/horizon-native-mods"
 check "hidden mod settings are imported" test -f "$home/horizon-mods/.horizon-mod-data/minimap_worldmap_waypoints_reworked/settings.ini"
-check "instance is pinned" called "instance version horizon-setup-2 $VERSION"
-check "instance is selected" called "instance select horizon-setup-2"
+check "instance is pinned" called "instance version minecraft-horizon-setup-2 $VERSION"
+check "instance is selected" called "instance select minecraft-horizon-setup-2"
 check "declining does not trust native code" not_called "--trust-native-code"
 
 check "install with build succeeds" run_install accept s FAKE_INSTALLED="$VERSION"
 check "installed Horizon build is not downloaded again" fails grep -q '^install ' "$FAKE_ROOT/calls.log"
-check "accepting builds the native mods" called "native-build --instance horizon-setup-2 --trust-native-code"
+check "accepting builds the native mods" called "native-build --instance minecraft-horizon-setup-2 --trust-native-code"
 
 check "failed build is reported" fails run_install broken s FAKE_RUST_EXIT=1
 check "failed build stops before native-build" not_called "native-build"
+
+check "install without a clone succeeds" run_without_clone remote 0
+home="$FAKE_ROOT/instances/minecraft-horizon-setup-2"
+check "downloaded native mods are copied" same_files "$REPO_DIR/native-mods" "$home/horizon-native-mods"
+check "downloaded packs are imported" same_files "$REPO_DIR/instance/resourcepacks" "$home/resourcepacks"
+
+check "failed download is reported" fails run_without_clone offline 22
+check "failed download creates no instance" test ! -e "$FAKE_ROOT/calls.log"
 
 echo "$failures failure(s)"
 exit "$((failures > 0))"

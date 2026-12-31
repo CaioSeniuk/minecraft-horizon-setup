@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Installs this Horizon setup as a NEW instance; existing instances are never touched.
-# Usage: ./install.sh
+# Usage: ./install.sh, or without cloning:
+#   bash <(curl -fsSL https://raw.githubusercontent.com/CaioSeniuk/minecraft-horizon-setup/main/install.sh)
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+TARBALL_URL="https://github.com/CaioSeniuk/minecraft-horizon-setup/archive/refs/heads/main.tar.gz"
 # The settings and native mods were saved from this build. Newer ones may not accept the mods.
 HORIZON_VERSION="nightly-2026-12-30-66610a2"
 
@@ -15,6 +17,19 @@ fail() {
 # Stops early when a required program is missing. Example: require_command python3 "instale o Python 3"
 require_command() {
   command -v "$1" >/dev/null || fail "'$1' não encontrado; $2"
+}
+
+# Run without a clone, the script has no files beside it, so it downloads them. Example: fetch_repo_if_missing "$tmp"
+fetch_repo_if_missing() {
+  if [[ -d "$REPO_DIR/instance" && -d "$REPO_DIR/native-mods" ]]; then
+    return
+  fi
+  require_command curl "instale o curl"
+  REPO_DIR="$1/repo"
+  mkdir "$REPO_DIR"
+  echo "Baixando os arquivos (cerca de 95 MB)..."
+  curl -fsSL "$TARBALL_URL" | tar -xz -C "$REPO_DIR" --strip-components=1 ||
+    fail "não consegui baixar $TARBALL_URL; confira a internet e tente de novo"
 }
 
 # Downloads the pinned Horizon build unless it is already here. Example: install_horizon_version
@@ -32,12 +47,12 @@ json_field() {
 
 # Imports instance/ and prints the launcher's JSON about it. Example: json="$(import_instance "$tmp")"
 import_instance() {
-  local bundle="$1/horizon-setup.zip"
+  local bundle="$1/minecraft-horizon-setup.zip"
   (cd "$REPO_DIR/instance" && python3 -m zipfile -c "$bundle" ./*)
   horizon-launcher instance import "$bundle" --json
 }
 
-# Example: copy_native_mods "$HOME/.local/share/horizon/instances/horizon-setup"
+# Example: copy_native_mods "$HOME/.local/share/horizon/instances/minecraft-horizon-setup"
 copy_native_mods() {
   # `instance import` silently drops horizon-native-mods/ (launcher 0.2.168), so copy them by hand.
   mkdir -p "$1/horizon-native-mods"
@@ -56,7 +71,7 @@ Faltam estes passos para os mods nativos funcionarem:
 EOF
 }
 
-# Native mods run unsandboxed, so trusting them stays the user's decision. Example: build_native_mods horizon-setup
+# Native mods run unsandboxed, so trusting them stays the user's decision. Example: build_native_mods minecraft-horizon-setup
 build_native_mods() {
   local answer=""
   echo "Os mods nativos são compilados aqui e rodam com as suas permissões, sem isolamento."
@@ -78,6 +93,7 @@ main() {
   WORK_DIR="$(mktemp -d)"
   trap 'rm -rf "$WORK_DIR"' EXIT
 
+  fetch_repo_if_missing "$WORK_DIR"
   install_horizon_version
   instance_json="$(import_instance "$WORK_DIR")"
   instance_id="$(json_field id <<<"$instance_json")"

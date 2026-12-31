@@ -2,6 +2,10 @@
 
 [English](README.md) | **Português (Brasil)**
 
+> [!IMPORTANT]
+> **SOMENTE PARA O HORIZON.** Todos os mods, pacotes de textura, shaders e configurações daqui são para o [Horizon](https://playhorizon.dev), a reimplementação do Minecraft: Java Edition em
+> Rust. **Não** são para o Minecraft original, Fabric, Forge, NeoForge ou Bedrock, e não foram testados neles.
+
 Minha configuração do [Horizon](https://playhorizon.dev): mods, pacotes de textura, shaders e opções do jogo.
 
 ![Pôr do sol ao lado de uma casa de pedra](docs/screenshots/sunset.jpg)

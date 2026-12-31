@@ -2,6 +2,10 @@
 
 **English** | [Português (Brasil)](README.pt-BR.md)
 
+> [!IMPORTANT]
+> **FOR HORIZON ONLY.** Every mod, resource pack, shader and setting here is made for [Horizon](https://playhorizon.dev), the Rust reimplementation of Minecraft: Java
+> Edition. They are **not** meant for the original Minecraft, Fabric, Forge, NeoForge or Bedrock, and were not tested there.
+
 My [Horizon](https://playhorizon.dev) setup: mods, resource packs, shaders and game settings.
 
 ![Sunset beside a stone house](docs/screenshots/sunset.jpg)

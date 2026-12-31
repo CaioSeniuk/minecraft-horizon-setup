@@ -70,11 +70,11 @@ check "instance is pinned" called "instance version minecraft-horizon-setup-2 $V
 check "instance is selected" called "instance select minecraft-horizon-setup-2"
 check "declining does not trust native code" not_called "--trust-native-code"
 
-check "install with build succeeds" run_install accept s FAKE_INSTALLED="$VERSION"
+check "install with build succeeds" run_install accept y FAKE_INSTALLED="$VERSION"
 check "installed Horizon build is not downloaded again" fails grep -q '^install ' "$FAKE_ROOT/calls.log"
 check "accepting builds the native mods" called "native-build --instance minecraft-horizon-setup-2 --trust-native-code"
 
-check "failed build is reported" fails run_install broken s FAKE_RUST_EXIT=1
+check "failed build is reported" fails run_install broken y FAKE_RUST_EXIT=1
 check "failed build stops before native-build" not_called "native-build"
 
 check "install without a clone succeeds" run_without_clone remote 0

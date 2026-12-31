@@ -1,24 +1,26 @@
 # minecraft-horizon-setup
 
-Minha configuração do [Horizon](https://playhorizon.dev): mods, pacotes de textura, shaders e opções do jogo.
+**English** | [Português (Brasil)](README.pt-BR.md)
 
-![Pôr do sol ao lado de uma casa de pedra](docs/prints/por-do-sol.jpg)
+My [Horizon](https://playhorizon.dev) setup: mods, resource packs, shaders and game settings.
 
-| Selva | Lago |
+![Sunset beside a stone house](docs/screenshots/sunset.jpg)
+
+| Jungle | Lake |
 |---|---|
-| ![Selva com o sol atrás da montanha](docs/prints/selva.jpg) | ![Lago entre montanhas](docs/prints/lago.jpg) |
+| ![Jungle with the sun behind a mountain](docs/screenshots/jungle.jpg) | ![Lake between mountains](docs/screenshots/lake.jpg) |
 
-## Instalar
+## Install
 
-Requisitos: `horizon-launcher` (no Arch, `yay -S horizon-launcher-bin`), Python 3 e uma conta com Minecraft: Java Edition.
+Requirements: `horizon-launcher` (on Arch, `yay -S horizon-launcher-bin`), Python 3 and an account that owns Minecraft: Java Edition.
 
-Sem clonar o repositório, em bash ou zsh:
+Without cloning the repository, in bash or zsh:
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/CaioSeniuk/minecraft-horizon-setup/main/install.sh)
 ```
 
-Ou a partir de um clone:
+Or from a clone:
 
 ```bash
 git clone https://github.com/CaioSeniuk/minecraft-horizon-setup.git
@@ -26,89 +28,92 @@ cd minecraft-horizon-setup
 ./install.sh
 ```
 
-O script cria uma **instância nova** e a seleciona. As instâncias e os mundos que já existem não são alterados.
-No fim, ele pergunta se pode compilar os mods nativos, que rodam com as suas permissões.
-Para isso, entre antes na sua conta pelo launcher.
+The script creates a **new instance** and selects it. Your existing instances and worlds are not changed.
+At the end, it asks whether it may compile the native mods, which run with your user's permissions.
+Sign in to your account in the launcher before that step.
 
-## O que tem aqui
+The saved game language is Brazilian Portuguese. You can change it in the game's language options.
 
-| Pasta | Conteúdo |
+## What is included
+
+| Folder | Contents |
 |---|---|
-| `instance/` | Opções do jogo, pacotes de textura, shaders e o mod `fps_overlay` |
-| `native-mods/` | Mods nativos. Ficam separados porque a importação do launcher os ignora |
+| `instance/` | Game settings, resource packs, shaders and the `fps_overlay` mod |
+| `native-mods/` | Native mods, kept apart because the launcher's import skips them |
 
-`Reimagined_v1.63.7-horizon-sem-baus.zip` é uma cópia do Reimagined sem os modelos e texturas de baú,
-que apareciam quebrados no Horizon.
+`Reimagined_v1.63.7-horizon-sem-baus.zip` ("sem baús" is Portuguese for "without chests") is a copy of Reimagined
+without its chest models and textures, which looked broken in Horizon. To make such a copy yourself, see
+[reimagined-horizon-chest-fix](https://github.com/CaioSeniuk/reimagined-horizon-chest-fix).
 
-Não estão incluídos: mundos, conta, lista de servidores e pontos marcados no mapa.
+Not included: worlds, account, server list and map waypoints.
 
-Mods, pacotes e shaders pertencem aos seus autores e seguem as licenças de cada um.
-Se você é autor de algum deles e quer que ele saia daqui, abra uma issue.
+Mods, packs and shaders belong to their authors and follow their own licenses.
+If you are the author of one of them and want it removed, open an issue.
 
 ## Mods
 
-Todos estão ativos e foram salvos do Horizon `nightly-2026-12-30-66610a2` (Minecraft 26.4.1).
+All of them are enabled and were saved from Horizon `nightly-2026-12-30-66610a2` (Minecraft 26.4.1).
 
-| Mod | Versão | O que faz | Autores | Licença |
+| Mod | Version | What it does | Authors | License |
 |---|---|---|---|---|
-| [Dynamic Trees](https://playhorizon.dev/mods/dynamictrees) | 0.1.38 | Árvores que crescem de forma gradual, com galhos e troncos de várias espessuras | Ferreusveritas, AdLf0208 | MIT |
-| [Panda's Falling Tree's](https://playhorizon.dev/mods/fallingtrees) | 0.4.2 | Derruba a árvore ao cortar o tronco | não informado no mod | GPL-3.0 |
-| [YUNG's Better Mineshafts](https://playhorizon.dev/mods/bettermineshafts) | 0.2.2 | Minas abandonadas refeitas. Só aparecem em áreas ainda não geradas | YUNGNICKYOUNG, AdLf0208 | LGPL-3.0 |
-| [Just Enough Items for Horizon](https://playhorizon.dev/mods/jei_hzn) | 0.10.12 | Lista de itens e receitas dentro do inventário | mezz, Horizon JEI contributors | MIT |
-| [Minimap, Worldmap and waypoints reworked](https://playhorizon.dev/mods/minimap_worldmap_waypoints_reworked) | 0.9.2 | Minimapa, mapa do mundo e pontos marcados | daniliammo, Gurov08ruS | GPL-3.0 |
-| [FPS Counter](https://playhorizon.dev/mods/fps_overlay) | 3.0.4 | Mostra o fps no canto da tela | Horizon | MIT |
+| [Dynamic Trees](https://playhorizon.dev/mods/dynamictrees) | 0.1.38 | Trees that grow gradually, with branches and trunks of varying thickness | Ferreusveritas, AdLf0208 | MIT |
+| [Panda's Falling Tree's](https://playhorizon.dev/mods/fallingtrees) | 0.4.2 | Fells the tree when you cut its trunk | not stated in the mod | GPL-3.0 |
+| [YUNG's Better Mineshafts](https://playhorizon.dev/mods/bettermineshafts) | 0.2.2 | Redesigned abandoned mineshafts. They only appear in areas not generated yet | YUNGNICKYOUNG, AdLf0208 | LGPL-3.0 |
+| [Just Enough Items for Horizon](https://playhorizon.dev/mods/jei_hzn) | 0.10.12 | Item and recipe list inside the inventory | mezz, Horizon JEI contributors | MIT |
+| [Minimap, Worldmap and waypoints reworked](https://playhorizon.dev/mods/minimap_worldmap_waypoints_reworked) | 0.9.2 | Minimap, world map and waypoints | daniliammo, Gurov08ruS | GPL-3.0 |
+| [FPS Counter](https://playhorizon.dev/mods/fps_overlay) | 3.0.4 | Shows the frame rate in a corner of the screen | Horizon | MIT |
 
-O FPS Counter fica em `instance/horizon-mods/`. Os outros cinco são mods nativos, compilados na instalação.
+FPS Counter is in `instance/horizon-mods/`. The other five are native mods, compiled during installation.
 
 ## Shaders
 
-| Shader | Versão | Estado | Ajustes salvos |
+| Shader | Version | Status | Saved settings |
 |---|---|---|---|
-| [Complementary Unbound](https://modrinth.com/shader/complementary-unbound) | r5.10.1 | **Selecionado** | `AMBIENT_MULT=50`, `BLOOM_STRENGTH=0.10`, `MOTION_BLUR_EFFECT=1`, `SHADOW_SMOOTHING=3`, `shadowDistance=96.0` |
-| [Sildur's Vibrant Shaders](https://modrinth.com/shader/sildurs-vibrant-shaders) | v2.03 High | Instalado, não selecionado | `ao_strength=0.5`, `shadowMapResolution=512` |
+| [Complementary Unbound](https://modrinth.com/shader/complementary-unbound) | r5.10.1 | **Selected** | `AMBIENT_MULT=50`, `BLOOM_STRENGTH=0.10`, `MOTION_BLUR_EFFECT=1`, `SHADOW_SMOOTHING=3`, `shadowDistance=96.0` |
+| [Sildur's Vibrant Shaders](https://modrinth.com/shader/sildurs-vibrant-shaders) | v2.03 High | Installed, not selected | `ao_strength=0.5`, `shadowMapResolution=512` |
 
-Opções gráficas principais: Vulkan, renderização 16, simulação 10, limite de 140 fps, V-Sync desligado,
-ocultação de entidades e partículas em modo síncrono. O maior peso na placa de vídeo costuma ser o shader.
+Main graphics settings: Vulkan, render distance 16, simulation distance 10, 140 fps limit, V-Sync off,
+entity and particle culling in synchronous mode. The shader is usually the heaviest load on the graphics card.
 
-## Pacotes de textura
+## Resource packs
 
-Ordem do menu do jogo, de cima para baixo. **Quando dois pacotes mudam o mesmo arquivo, vale o que está mais acima.**
+Listed as in the game's menu, from top to bottom. **When two packs change the same file, the higher one wins.**
 
-| # | Pacote | Versão | O que muda |
+| # | Pack | Version | What it changes |
 |---|---|---|---|
-| 1 | Vanilla Experience+ | 2.1 | Melhorias e correções no visual padrão |
-| 2 | [Reimagined](https://modrinth.com/resourcepack/reimagined), cópia sem baús | 1.63.7 | Modelos e texturas de blocos, itens e mobs |
-| 3 | [Distant Panoramas](https://modrinth.com/resourcepack/distantpanoramas) | 26.4.x | Fundo do menu principal |
-| 4 | [Enchantment Outlines](https://modrinth.com/resourcepack/glowing-glints) | 2.0.1 | Contorno em itens encantados |
-| 5 | [Even Better Enchants](https://modrinth.com/resourcepack/even-better-enchants) | 3 | Livros encantados com visual próprio |
-| 6 | [Fresh Animations: Extensions](https://modrinth.com/resourcepack/fresh-animations-extensions) | 1.10.3 | Extensões do Fresh Animations |
-| 7 | [Fresh Animations](https://modrinth.com/resourcepack/fresh-animations) | 1.11.3 | Animações dos mobs |
-| 8 | [Mini Items](https://modrinth.com/resourcepack/mini-items-pack) | 1.10.0 | Modelos de itens |
-| 9 | [RAY's 3D Rails](https://modrinth.com/resourcepack/rays-3d-rails) | 3.8 | Trilhos em 3D |
-| 10 | [RAY's 3D Ladders](https://modrinth.com/resourcepack/rays-3d-ladders) | 2.5 | Escadas de mão em 3D |
+| 1 | Vanilla Experience+ | 2.1 | Improvements and fixes to the default look |
+| 2 | [Reimagined](https://modrinth.com/resourcepack/reimagined), copy without chests | 1.63.7 | Block, item and mob models and textures |
+| 3 | [Distant Panoramas](https://modrinth.com/resourcepack/distantpanoramas) | 26.4.x | Main menu background |
+| 4 | [Enchantment Outlines](https://modrinth.com/resourcepack/glowing-glints) | 2.0.1 | Outline on enchanted items |
+| 5 | [Even Better Enchants](https://modrinth.com/resourcepack/even-better-enchants) | 3 | Distinct looks for enchanted books |
+| 6 | [Fresh Animations: Extensions](https://modrinth.com/resourcepack/fresh-animations-extensions) | 1.10.3 | Extensions for Fresh Animations |
+| 7 | [Fresh Animations](https://modrinth.com/resourcepack/fresh-animations) | 1.11.3 | Mob animations |
+| 8 | [Mini Items](https://modrinth.com/resourcepack/mini-items-pack) | 1.10.0 | Item models |
+| 9 | [RAY's 3D Rails](https://modrinth.com/resourcepack/rays-3d-rails) | 3.8 | 3D rails |
+| 10 | [RAY's 3D Ladders](https://modrinth.com/resourcepack/rays-3d-ladders) | 2.5 | 3D ladders |
 
-O Reimagined original também está em `instance/resourcepacks/`, mas desativado.
+The original Reimagined is also in `instance/resourcepacks/`, but disabled.
 
-### ⚠️ Conflitos
+### ⚠️ Conflicts
 
-A lista vem da comparação dos arquivos de cada pacote, nesta ordem. Só o conflito dos baús foi visto no jogo;
-os outros são o efeito esperado.
+This list comes from comparing the files of each pack, in this order. Only the chest conflict was seen in the game;
+the others are the expected effect.
 
-| Conflito | Efeito esperado | Como resolver |
+| Conflict | Expected effect | How to solve it |
 |---|---|---|
-| **Baús do Reimagined no Horizon** | Com o pacote original, a tampa flutua e o corpo do baú some | Use a cópia `sem-baus` e não ative o original junto |
-| **Baús do Fresh Animations: Extensions** | Ele também traz modelos de baú, que valem quando a cópia sem baús é usada | Se o baú aparecer quebrado, desative esse pacote para testar |
-| **Reimagined × Fresh Animations** (os dois pacotes) | O Reimagined substitui os modelos de vaca, porco, galinha, ovelha, esqueleto e outros, que podem perder as animações | Suba os dois Fresh Animations para cima do Reimagined, com o Extensions acima do principal. Confira os baús depois |
-| **Vanilla Experience+ × RAY's 3D Rails** | Os quatro tipos de trilho são substituídos, e os trilhos 3D podem não aparecer | Suba o RAY's 3D Rails para o topo |
-| **Reimagined × Distant Panoramas** | As seis imagens do fundo do menu são substituídas, e o Distant Panoramas fica sem efeito | Suba o Distant Panoramas para cima do Reimagined |
-| **Vanilla Experience+ × Enchantment Outlines** | 48 definições de itens, como arco, espadas e ferramentas, são substituídas e podem perder o contorno | Suba o Enchantment Outlines para o topo |
-| **Reimagined × Enchantment Outlines** | Quatro shaders internos de itens são substituídos, o que pode afetar o contorno | Suba o Enchantment Outlines para cima do Reimagined |
-| **Enchantment Outlines × Even Better Enchants** | Os dois mudam o livro encantado, e vale o do Enchantment Outlines | Suba o Even Better Enchants se preferir os livros dele |
-| **Vanilla Experience+ × Reimagined** | 539 arquivos em comum, entre texturas, modelos e traduções. Vale o Vanilla Experience+ | Nenhuma ação, a menos que prefira o visual do Reimagined |
+| **Reimagined's chests in Horizon** | With the original pack, the lid floats and the chest body disappears | Use the `sem-baus` copy and do not enable the original with it |
+| **Fresh Animations: Extensions' chests** | It also has chest models, which take effect when the copy without chests is used | If chests look broken, disable this pack to test |
+| **Reimagined × Fresh Animations** (both packs) | Reimagined replaces the cow, pig, chicken, sheep, skeleton and other models, which may lose their animations | Move both Fresh Animations packs above Reimagined, with Extensions above the main one. Check the chests afterwards |
+| **Vanilla Experience+ × RAY's 3D Rails** | All four rail types are replaced, and the 3D rails may not appear | Move RAY's 3D Rails to the top |
+| **Reimagined × Distant Panoramas** | The six menu background images are replaced, so Distant Panoramas has no effect | Move Distant Panoramas above Reimagined |
+| **Vanilla Experience+ × Enchantment Outlines** | 48 item definitions, such as the bow, swords and tools, are replaced and may lose their outline | Move Enchantment Outlines to the top |
+| **Reimagined × Enchantment Outlines** | Four internal item shaders are replaced, which may affect the outline | Move Enchantment Outlines above Reimagined |
+| **Enchantment Outlines × Even Better Enchants** | Both change the enchanted book, and the Enchantment Outlines one wins | Move Even Better Enchants up if you prefer its books |
+| **Vanilla Experience+ × Reimagined** | 539 files in common, including textures, models and translations. Vanilla Experience+ wins | Nothing to do, unless you prefer Reimagined's look |
 
-O Fresh Animations: Extensions também substitui arquivos do Fresh Animations, mas isso é esperado: ele é uma extensão e deve ficar acima.
+Fresh Animations: Extensions also replaces Fresh Animations files. That is expected: it is an extension and must stay above.
 
-## Testes
+## Tests
 
 ```bash
 ./tests/run.sh

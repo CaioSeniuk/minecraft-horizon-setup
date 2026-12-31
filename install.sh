@@ -10,13 +10,13 @@ TARBALL_URL="https://github.com/CaioSeniuk/minecraft-horizon-setup/archive/refs/
 HORIZON_VERSION="nightly-2026-12-30-66610a2"
 
 fail() {
-  echo "Erro: $*" >&2
+  echo "Error: $*" >&2
   exit 1
 }
 
-# Stops early when a required program is missing. Example: require_command python3 "instale o Python 3"
+# Stops early when a required program is missing. Example: require_command python3 "install Python 3"
 require_command() {
-  command -v "$1" >/dev/null || fail "'$1' não encontrado; $2"
+  command -v "$1" >/dev/null || fail "'$1' not found; $2"
 }
 
 # Run without a clone, the script has no files beside it, so it downloads them. Example: fetch_repo_if_missing "$tmp"
@@ -24,12 +24,12 @@ fetch_repo_if_missing() {
   if [[ -d "$REPO_DIR/instance" && -d "$REPO_DIR/native-mods" ]]; then
     return
   fi
-  require_command curl "instale o curl"
+  require_command curl "install curl"
   REPO_DIR="$1/repo"
   mkdir "$REPO_DIR"
-  echo "Baixando os arquivos (cerca de 95 MB)..."
+  echo "Downloading the files (about 95 MB)..."
   curl -fsSL "$TARBALL_URL" | tar -xz -C "$REPO_DIR" --strip-components=1 ||
-    fail "não consegui baixar $TARBALL_URL; confira a internet e tente de novo"
+    fail "could not download $TARBALL_URL; check your connection and try again"
 }
 
 # Downloads the pinned Horizon build unless it is already here. Example: install_horizon_version
@@ -62,10 +62,10 @@ copy_native_mods() {
 print_build_steps() {
   cat <<EOF
 
-Faltam estes passos para os mods nativos funcionarem:
-  1. Abra o horizon-launcher e entre na sua conta do Minecraft
+These steps are left for the native mods to work:
+  1. Open horizon-launcher and sign in to your Minecraft account
   2. horizon-launcher prepare --version $HORIZON_VERSION
-     (sem o Minecraft instalado, acrescente --download)
+     (add --download if Minecraft is not installed)
   3. horizon-launcher rust install
   4. horizon-launcher native-build --instance "$1" --trust-native-code
 EOF
@@ -74,22 +74,22 @@ EOF
 # Native mods run unsandboxed, so trusting them stays the user's decision. Example: build_native_mods minecraft-horizon-setup
 build_native_mods() {
   local answer=""
-  echo "Os mods nativos são compilados aqui e rodam com as suas permissões, sem isolamento."
-  read -r -p "Confia neles e quer compilar agora? [s/N] " answer || true
-  if [[ "$answer" != [sS] ]]; then
+  echo "The native mods are compiled here and run with your user's permissions, without a sandbox."
+  read -r -p "Do you trust them and want to compile now? [y/N] " answer || true
+  if [[ "$answer" != [yY] ]]; then
     print_build_steps "$1"
     return
   fi
   horizon-launcher prepare --version "$HORIZON_VERSION" &&
     horizon-launcher rust install &&
     horizon-launcher native-build --instance "$1" --trust-native-code ||
-    { print_build_steps "$1"; fail "a compilação dos mods nativos não terminou"; }
+    { print_build_steps "$1"; fail "the native mods were not compiled"; }
 }
 
 main() {
   local instance_json instance_id instance_home
-  require_command horizon-launcher "instale o Horizon (no Arch: yay -S horizon-launcher-bin)"
-  require_command python3 "instale o Python 3"
+  require_command horizon-launcher "install Horizon (on Arch: yay -S horizon-launcher-bin)"
+  require_command python3 "install Python 3"
   WORK_DIR="$(mktemp -d)"
   trap 'rm -rf "$WORK_DIR"' EXIT
 
@@ -101,7 +101,7 @@ main() {
   copy_native_mods "$instance_home"
   horizon-launcher instance version "$instance_id" "$HORIZON_VERSION"
   horizon-launcher instance select "$instance_id"
-  echo "Instância '$instance_id' criada em $instance_home"
+  echo "Created instance '$instance_id' in $instance_home"
   build_native_mods "$instance_id"
 }
 
